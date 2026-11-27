@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rapala Fishing</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312110c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23f2b632' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23f2b632'%3EGM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Share+Tech+Mono&family=Teko:wght@500;600&display=swap">
+<style>
+/* Layout: terminal-style header, then sections of cards (amber art panel on top, dark name ribbon below). */
+:root{
+  --bg:#12110c; --panel:#1b1a12; --panel-2:#23210f;
+  --amber:#f2b632; --amber-dim:#a37a1c; --line:#4a3d16;
+  --fg:#f3e6c4; --muted:#b9ab82; --ink:#1a1405;
+  --f-display:'Teko','Oswald','Arial Narrow',sans-serif;
+  --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);margin:0;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:repeating-linear-gradient(0deg,rgba(242,182,50,.035) 0 1px,transparent 1px 4px)}
+a{color:var(--amber)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.en,.pt{display:inline}
+html:not([data-l="pt"]) .pt{display:none}
+html[data-l="pt"] .en{display:none}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);font:14px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--amber)}
+.lang{display:inline-flex;border:1px solid var(--amber-dim)}
+.lang button{font:14px var(--f-mono);background:none;color:var(--muted);border:0;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+
+.hero{padding-block:56px 40px;max-width:760px}
+.prompt{font:14px var(--f-mono);color:var(--amber-dim);letter-spacing:.08em;text-transform:uppercase}
+h1{font:600 clamp(48px,9vw,88px)/.95 var(--f-display);margin:8px 0 12px;color:var(--amber);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.role{font:500 24px var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+.hero p{margin:0 0 12px;max-width:62ch;color:var(--muted)}
+.cta{display:inline-block;margin-top:8px;padding:8px 18px;border:2px solid var(--amber);color:var(--amber);font:500 20px var(--f-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.cta:hover{background:var(--amber);color:var(--ink)}
+
+section{padding-block:36px 8px;scroll-margin-top:72px}
+h2{font:600 34px/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--amber-dim),transparent)}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--amber);min-width:0;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--amber-dim)}
+.art{background:var(--amber);color:var(--ink);display:grid;place-items:center;padding:18px 0 14px;position:relative}
+.art svg{width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.small .art svg{width:44px;height:44px}
+.ribbon{background:var(--ink);color:var(--amber);font:600 22px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.03em;padding:8px 14px;border-block:2px solid var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:12px var(--f-mono);color:var(--amber);border:1px solid var(--line);padding:1px 7px}
+.meta{font:12px var(--f-mono);color:var(--muted)}
+
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.skillgrid .body{gap:8px}
+
+.job{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font:14px var(--f-mono);color:var(--amber-dim)}
+.job h3{font:600 28px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.job h3 small{font:500 18px var(--f-display);color:var(--amber);letter-spacing:.06em;margin-left:8px}
+.job ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.job li b{color:var(--fg);font-weight:600}
+.job ul li{margin:2px 0}
+.job .what{min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font:13px var(--f-mono);border:1px solid var(--amber-dim);padding:2px 9px;text-decoration:none}
+.links a:hover{background:var(--amber);color:var(--ink)}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.list b{font-weight:500}
+.list span{color:var(--muted);font:14px var(--f-mono);text-align:right}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font:13px var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+
+.back{display:inline-block;margin-top:28px;font:14px var(--f-mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--amber)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0 0}
+.fact{border:1px solid var(--line);padding:12px 14px;min-width:0}
+.fact dt{font:12px var(--f-mono);color:var(--amber-dim);text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.fact dd{margin:0}
+.feat{margin:0;padding-left:18px;color:var(--muted)}
+.feat li{margin:4px 0}
+.feat b{color:var(--fg);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.shots figure{margin:0;border:2px solid var(--amber);background:var(--panel);min-width:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:2960/1848;background:var(--ink)}
+.shots figcaption{padding:8px 12px;font:13px var(--f-mono);color:var(--muted);border-top:2px solid var(--amber)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.videos figure{margin:0;border:2px solid var(--amber);background:var(--panel);min-width:0}
+.videos video{display:block;width:100%;height:auto;aspect-ratio:1480/924;background:var(--ink)}
+.videos figcaption{padding:8px 12px;font:13px var(--f-mono);color:var(--muted);border-top:2px solid var(--amber)}
+.hero{padding-block:28px 12px}
+.shots.store{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.shots.store img{aspect-ratio:auto;max-height:480px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span>&gt; gabriel.dias</span>
+    <nav><a href="index.html#experience"><span class="en">Back to experience</span><span class="pt">Voltar à experiência</span></a></nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="b-en" type="button" aria-pressed="true">EN</button>
+      <button id="b-pt" type="button" aria-pressed="false">PT</button>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="prompt"><span class="en">Oktagon Games</span><span class="pt">Oktagon Games</span></div>
+    <h1>Rapala Fishing</h1>
+    <p><span class="en">A fishing simulator for mobile, no longer in the stores. I worked on the fishing gameplay and on the meta-game and UI systems around it.</span><span class="pt">Um simulador de pesca para mobile, que não está mais nas lojas. Atuei na gameplay de pesca e nos sistemas de meta-game e UI em volta dela.</span></p>
+    <div class="links"><a href="https://youtu.be/d2Sd3o_jpDY" target="_blank" rel="noopener">Gameplay video</a><a href="https://www.rapala.com/us_en/blog/rapala-fishing-sim-your-newest-app-addiction" target="_blank" rel="noopener">Announcement by Rapala</a></div>
+  </div>
+  <section>
+    <h2><span class="en">Overview</span><span class="pt">Resumo</span></h2>
+    <dl class="facts"><div class="fact"><dt><span class="en">Platforms</span><span class="pt">Plataformas</span></dt><dd>Mobile</dd></div><div class="fact"><dt><span class="en">Stack</span><span class="pt">Stack</span></dt><dd>Unity · C# · Unity Cloud Build</dd></div><div class="fact"><dt><span class="en">Status</span><span class="pt">Status</span></dt><dd><span class="en">Removed from the stores</span><span class="pt">Removido das lojas</span></dd></div></dl>
+  </section>
+  <section>
+    <h2>Features</h2>
+    <ul class="feat en"><li><b>Fishing gameplay</b> mechanics.</li><li><b>World screen</b> for choosing where to fish.</li><li><b>Fish chance system</b>: which fish can appear depends on the location, the weather and the time of day.</li><li><b>Travel system</b>: go to another region at a given weather and time of day.</li><li><b>Meta-game and UI systems</b> outside the gameplay.</li><li>Builds with <b>Unity Cloud Build</b>; game data in <b>Google Sheets</b>; tasks in <b>ClickUp</b>.</li></ul>
+    <ul class="feat pt"><li>Mecânicas de <b>gameplay de pesca</b>.</li><li><b>Tela do mundo</b> para escolher onde pescar.</li><li><b>Sistema de chances</b>: quais peixes podem aparecer depende do local, do clima e da hora do dia.</li><li><b>Sistema de viagem</b>: ir para outra região em determinado clima e horário do dia.</li><li><b>Sistemas de meta-game e UI</b> fora da gameplay.</li><li>Builds com <b>Unity Cloud Build</b>; dados do jogo no <b>Google Sheets</b>; tarefas no <b>ClickUp</b>.</li></ul>
+  </section>
+
+  <section>
+    <h2><span class="en">Screens</span><span class="pt">Telas</span></h2>
+    <p class="sub"><span class="en">Promotional images from the announcement by Rapala.</span><span class="pt">Imagens promocionais do anúncio da Rapala.</span></p>
+    <div class="shots store"><figure><a href="freelance/rapala-fishing/1-locations.webp" target="_blank" rel="noopener"><img src="freelance/rapala-fishing/1-locations.webp" alt="Fishing locations" loading="lazy"></a><figcaption><span class="en">Fishing locations</span><span class="pt">Locais de pesca</span></figcaption></figure><figure><a href="freelance/rapala-fishing/2-fishing.webp" target="_blank" rel="noopener"><img src="freelance/rapala-fishing/2-fishing.webp" alt="Fishing gameplay" loading="lazy"></a><figcaption><span class="en">Fishing gameplay</span><span class="pt">Gameplay de pesca</span></figcaption></figure><figure><a href="freelance/rapala-fishing/3-store.webp" target="_blank" rel="noopener"><img src="freelance/rapala-fishing/3-store.webp" alt="Store and customization" loading="lazy"></a><figcaption><span class="en">Store and customization</span><span class="pt">Loja e personalização</span></figcaption></figure><figure><a href="freelance/rapala-fishing/4-collection.webp" target="_blank" rel="noopener"><img src="freelance/rapala-fishing/4-collection.webp" alt="Fish collection by destination" loading="lazy"></a><figcaption><span class="en">Fish collection by destination</span><span class="pt">Coleção de peixes por destino</span></figcaption></figure><figure><a href="freelance/rapala-fishing/5-quests.webp" target="_blank" rel="noopener"><img src="freelance/rapala-fishing/5-quests.webp" alt="Daily and weekly quests" loading="lazy"></a><figcaption><span class="en">Daily and weekly quests</span><span class="pt">Missões diárias e semanais</span></figcaption></figure></div>
+  </section>
+  <a class="back" href="index.html#experience"><span class="en">&larr; Back to experience</span><span class="pt">&larr; Voltar à experiência</span></a>
+  <footer>&gt; <span class="en">Based in Londrina, Paraná, Brazil.</span><span class="pt">Baseado em Londrina, Paraná, Brasil.</span></footer>
+</div>
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  document.getElementById('b-en').setAttribute('aria-pressed',l==='en');document.getElementById('b-pt').setAttribute('aria-pressed',l==='pt');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('b-en').onclick=function(){setLang('en')};
+document.getElementById('b-pt').onclick=function(){setLang('pt')};
+var saved='en';try{saved=localStorage.getItem('lang')||(/^pt/i.test(navigator.language)?'pt':'en')}catch(e){}
+setLang(saved);
+try{history.scrollRestoration='manual'}catch(e){}
+window.scrollTo(0,0);
+</script>
+</body>
+</html>

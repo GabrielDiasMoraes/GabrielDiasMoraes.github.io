@@ -1,0 +1,218 @@
+<title>Gabriel Gomes Dias Moraes</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312110c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23f2b632' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23f2b632'%3EGM%3C/text%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Share+Tech+Mono&family=Teko:wght@500;600&display=swap">
+<style>
+/* Layout: terminal-style header, then sections of cards (amber art panel on top, dark name ribbon below). */
+:root{
+  --bg:#12110c; --panel:#1b1a12; --panel-2:#23210f;
+  --amber:#f2b632; --amber-dim:#a37a1c; --line:#4a3d16;
+  --fg:#f3e6c4; --muted:#b9ab82; --ink:#1a1405;
+  --f-display:'Teko','Oswald','Arial Narrow',sans-serif;
+  --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);margin:0;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:repeating-linear-gradient(0deg,rgba(242,182,50,.035) 0 1px,transparent 1px 4px)}
+a{color:var(--amber)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.en,.pt{display:inline}
+html:not([data-l="pt"]) .pt{display:none}
+html[data-l="pt"] .en{display:none}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);font:14px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--amber)}
+.lang{display:inline-flex;border:1px solid var(--amber-dim)}
+.lang button{font:14px var(--f-mono);background:none;color:var(--muted);border:0;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+
+.hero{padding-block:56px 40px;max-width:760px}
+.prompt{font:14px var(--f-mono);color:var(--amber-dim);letter-spacing:.08em;text-transform:uppercase}
+h1{font:600 clamp(48px,9vw,88px)/.95 var(--f-display);margin:8px 0 12px;color:var(--amber);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.role{font:500 24px var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+.hero p{margin:0 0 12px;max-width:62ch;color:var(--muted)}
+.cta{display:inline-block;margin-top:8px;padding:8px 18px;border:2px solid var(--amber);color:var(--amber);font:500 20px var(--f-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.cta:hover{background:var(--amber);color:var(--ink)}
+
+section{padding-block:36px 8px;scroll-margin-top:72px}
+h2{font:600 34px/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--amber-dim),transparent)}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--amber);min-width:0;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--amber-dim)}
+.art{background:var(--amber);color:var(--ink);display:grid;place-items:center;padding:18px 0 14px;position:relative}
+.art svg{width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.small .art svg{width:44px;height:44px}
+.ribbon{background:var(--ink);color:var(--amber);font:600 22px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.03em;padding:8px 14px;border-block:2px solid var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:12px var(--f-mono);color:var(--amber);border:1px solid var(--line);padding:1px 7px}
+.meta{font:12px var(--f-mono);color:var(--muted)}
+
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.skillgrid .body{gap:8px}
+
+.job{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font:14px var(--f-mono);color:var(--amber-dim)}
+.job h3{font:600 28px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.job h3 small{font:500 18px var(--f-display);color:var(--amber);letter-spacing:.06em;margin-left:8px}
+.job ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.job li b{color:var(--fg);font-weight:600}
+.job ul li{margin:2px 0}
+.job .what{min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font:13px var(--f-mono);border:1px solid var(--amber-dim);padding:2px 9px;text-decoration:none}
+.links a:hover{background:var(--amber);color:var(--ink)}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.list b{font-weight:500}
+.list span{color:var(--muted);font:14px var(--f-mono);text-align:right}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font:13px var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 15h7M9 18h4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 01-12 0zM12 18v3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 015 5v1a3 3 0 01-5 2l-1-1H8l-1 1a3 3 0 01-5-2v-1a5 5 0 015-5z"/><path d="M8 10v3M6.5 11.5h3M16 11h.01M18 13h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 014 0v6l3 .5a3 3 0 012.5 3V17a4 4 0 01-4 4h-2a4 4 0 01-3-1.5L5 14a1.6 1.6 0 012.4-2L9 13.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 5a3 3 0 010 6M17 14a6 6 0 014 6"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <span>&gt; gabriel.dias</span>
+    <nav>
+      <a href="#experience"><span class="en">Experience</span><span class="pt">Experiência</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="pt">Skills</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="pt">Contato</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="b-en" type="button" aria-pressed="true">EN</button>
+      <button id="b-pt" type="button" aria-pressed="false">PT</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="prompt"><span class="en">Games · SDKs · Tools</span><span class="pt">Jogos · SDKs · Ferramentas</span></div>
+    <h1>Gabriel Gomes Dias Moraes</h1>
+    <p class="role">Senior SDK Developer · Beamable</p>
+    <p><span class="en">8 years in the games industry, from game development to SDK and tools development. I build SDKs, Unity and Unreal tooling and tools for AI agents (MCP).</span>
+       <span class="pt">8 anos na indústria de jogos, do desenvolvimento de jogos ao desenvolvimento de SDKs e ferramentas. Construo SDKs, ferramentas para Unity e Unreal e ferramentas para agentes de IA (MCP).</span></p>
+  </div>
+
+  <section id="experience">
+    <h2><span class="en">Experience</span><span class="pt">Experiência</span></h2>
+    <p class="sub"><span class="en">Projects I worked on, with links where public.</span><span class="pt">Projetos em que atuei, com links quando públicos.</span></p>
+    <div id="jobs"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skillgrid" id="skillcards"></div>
+  </section>
+
+  <section id="more">
+    <div class="two">
+      <div>
+        <h2><span class="en">Education</span><span class="pt">Formação</span></h2>
+        <ul class="list">
+          <li><b><span class="en">Computer Systems Analysis (degree)</span><span class="pt">Análise e Desenvolvimento de Sistemas (graduação)</span><br><small class="meta">IFPR</small></b><span>2017–2019</span></li>
+          <li><b><span class="en">Information Technology (technical high school)</span><span class="pt">Tecnologia da Informação (ensino técnico)</span><br><small class="meta">IFPR Londrina</small></b><span>2013–2016</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span class="en">Languages</span><span class="pt">Idiomas</span></h2>
+        <ul class="list">
+          <li><b><span class="en">English</span><span class="pt">Inglês</span></b><span><span class="en">Advanced</span><span class="pt">Avançado</span></span></li>
+          <li><b><span class="en">Portuguese</span><span class="pt">Português</span></b><span><span class="en">Native</span><span class="pt">Nativo</span></span></li>
+          <li><b><span class="en">Japanese</span><span class="pt">Japonês</span></b><span><span class="en">Beginner</span><span class="pt">Iniciante</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><span class="en">Contact</span><span class="pt">Contato</span></h2>
+    <a class="cta" href="https://www.linkedin.com/in/gabrieldiasmoraes" target="_blank" rel="noopener">LinkedIn</a>
+  </section>
+
+  <footer>&gt; <span class="en">Based in Londrina, Paraná, Brazil.</span><span class="pt">Baseado em Londrina, Paraná, Brasil.</span></footer>
+</div>
+
+<script>
+var jobs=[
+ {co:'Beamable',when:'2025-03 → ',now:1,role:['Senior SDK Developer'],
+  en:['Worked across multiple environments on a <b>shared CLI-based SDK for Unity and Unreal</b>, with the backend team, to find the best approach for each new feature.','Built features such as a <b>Unity Editor Window tool</b>, <b>runtime log level switching</b> in a .NET microservice, <b>OpenAPI generation</b>, <b>code generation for both Unity C# and Unreal C++</b>, and <b>Roslyn code analyzer validators</b>.','Developed and maintained the <b>MCP tools of the Beam CLI</b>.','Built new <b>backend features</b> and <b>portal features</b>.'],
+  pt:['Atuei em vários ambientes num <b>SDK compartilhado baseado em CLI para Unity e Unreal</b>, junto do time de backend, definindo a melhor abordagem para cada nova feature.','Desenvolvi features como uma <b>ferramenta em Editor Window do Unity</b>, <b>troca de nível de log em runtime</b> num microserviço .NET, <b>geração a partir de OpenAPI</b>, <b>geração de código para Unity C# e Unreal C++</b> e <b>validadores com analisadores Roslyn</b>.','Desenvolvi e mantive as <b>ferramentas MCP do Beam CLI</b>.','Criei novas <b>features no backend</b> e <b>no portal</b>.']},
+ {co:'Fortis Games',when:'2022-03 → 2025-03',role:['Senior Game Developer','Game Developer'],
+  en:['Led the setup and maintenance of <b>build automation pipelines for Server, PC, macOS, Android and iOS</b>.','Mapped <b>process bottlenecks</b> and wrote <b>documentation and guidelines</b> so the team could focus on new features.','Built <b>gameplay and meta-game prototypes</b> following project standards and <b>SOLID principles</b>.','Automated workflows with ClickUp, Slack, Zapier, Confluence, Google Sheets, <b>GitHub Actions and custom tools</b>.'],
+  pt:['Liderei a criação e a manutenção de <b>pipelines de build para Server, PC, macOS, Android e iOS</b>.','Mapeei <b>gargalos de processo</b> e escrevi <b>documentação e guias</b> para o time focar em novas features.','Desenvolvi <b>protótipos de gameplay e meta-game</b> seguindo os padrões do projeto e <b>princípios SOLID</b>.','Automatizei fluxos com ClickUp, Slack, Zapier, Confluence, Google Sheets, <b>GitHub Actions e ferramentas próprias</b>.']},
+ {co:'Oktagon Games',when:'2018-06 → 2022-03',role:['Lead Unity Developer','Unity Developer'],
+  en:['PIGGY: Hunt (08/2021 to 03/2022): <b>led the engineering team</b> on a <b>multiplayer cross-platform game for mobile and PC</b>, using SCRUM. Planned the first mobile release with the client, worked with QA, design and art, and ran builds and nightly automation with <b>Unity Cloud Build</b>. Oversaw publishing to <b>Steam, Google Play and the App Store</b>.','Magic: Puzzle Quest (05/2020 to 08/2021): led the team delivering <b>stable builds with new features every 3 to 4 months</b> while supporting live ops. Introduced a <b>RASCI table</b>, managed build environments with <b>TeamCity</b>, published to Google Play and the App Store, and <b>automated data processes for designers</b> in Google Sheets.','Unity Developer on Magic: Puzzle Quest (06/2018 to 05/2020): <b>gameplay engineer</b> building features and new in-game content for quarterly releases.','<b>Rapala Fishing</b> (no longer in stores): worked on <b>gameplay</b> and on the <b>meta-game and UI systems</b>.'],
+  pt:['PIGGY: Hunt (08/2021 a 03/2022): <b>liderei o time de engenharia</b> de um <b>jogo multiplayer multiplataforma para mobile e PC</b>, com SCRUM. Planejei o primeiro lançamento mobile com o cliente, trabalhei com QA, design e arte, e cuidei de builds e automação noturna com <b>Unity Cloud Build</b>. Acompanhei a publicação na <b>Steam, Google Play e App Store</b>.','Magic: Puzzle Quest (05/2020 a 08/2021): liderei o time entregando <b>builds estáveis com novas features a cada 3 a 4 meses</b>, junto com o suporte de live ops. Introduzi a <b>tabela RASCI</b>, gerenciei ambientes de build com <b>TeamCity</b>, publiquei no Google Play e na App Store e <b>automatizei processos de dados para os designers</b> no Google Sheets.','Unity Developer em Magic: Puzzle Quest (06/2018 a 05/2020): <b>engenheiro de gameplay</b>, criando features e conteúdo novo para os lançamentos trimestrais.','<b>Rapala Fishing</b> (não está mais nas lojas): atuei em <b>gameplay</b> e nos <b>sistemas de meta-game e UI</b>.'],
+  links:[{n:'PIGGY: Hunt',u:'freelance-piggy-hunt.html'},{n:'Magic: Puzzle Quest',u:'freelance-magic-puzzle-quest.html'},{n:'Rapala Fishing',u:'freelance-rapala-fishing.html'}]},
+ {co:'Vrsys Sistemas',when:'2017-02 → 2018-05',role:['Web Intern'],rolePt:['Estagiário web'],
+  en:['Built and maintained websites and e-commerce for several companies with <b>Joomla and WooCommerce</b>.'],
+  pt:['Desenvolvi e mantive sites e e-commerces para várias empresas com <b>Joomla e WooCommerce</b>.']},
+ {co:'Virtual SIPAT',when:'Freelance',role:['Freelance Unity Developer'],rolePt:['Desenvolvedor Unity freelance'],
+  en:['<b>Unity games for workplace-safety events (SIPAT)</b>: a customizable roulette, a guessing game, a memory game and a family of ranking minigames for a tactile table.','Bug fixes in the <b>YouTube to AWS video player</b> of the Sipat ON training platform.'],
+  pt:['<b>Jogos em Unity para eventos de segurança do trabalho (SIPAT)</b>: uma roleta personalizável, um jogo de adivinhar, um jogo da memória e uma família de minigames de ranking para mesa tátil.','Correções no <b>player de vídeo do YouTube para AWS</b> da plataforma de treinamento Sipat ON.'],
+  links:[{n:'Roleta Digital',u:'freelance-roleta.html'},{n:'Advinhe',u:'freelance-advinhe.html'},{n:'Jogo da Memória',u:'freelance-memoria.html'},{n:'Minigames Mesa Tátil',u:'freelance-minigames.html'},{n:'Sipat ON',u:'freelance-sipat-on.html'}]}
+];
+var skills=[
+ {n:'Engines & SDKs',pt:'Engines e SDKs',i:'cube',s:['Unity','Unreal Engine','SDK development','.NET Framework','OpenAPI','Roslyn analyzers']},
+ {n:'Languages',pt:'Linguagens',i:'code',s:['C#','C++','TypeScript','JavaScript']},
+ {n:'Game dev',pt:'Jogos',i:'pad',s:['Multiplayer','Performance & optimization','Game publishing','Unit tests']},
+ {n:'Process & tooling',pt:'Processo e ferramentas',i:'layers',s:['Build automation','Process automation','Git','GitHub Actions','TeamCity','Unity Cloud Build']},
+ {n:'Web & tools',pt:'Web e ferramentas',i:'web',s:['Node.js','WebSocket','MCP (Model Context Protocol)','LLM tooling']},
+ {n:'Leadership',pt:'Liderança',i:'team',s:['Technical leadership','SCRUM','RASCI']}
+];
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+document.getElementById('jobs').innerHTML=jobs.map(function(j){
+  var roles=j.role.join(' / '),rolesPt=(j.rolePt||j.role).join(' / ');
+  var li=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};
+  var links=(j.links||[]).map(function(l){return '<a href="'+l.u+'"'+(/^https?:/.test(l.u)?' target="_blank" rel="noopener"':'')+'>'+l.n+'</a>'}).join('');
+  return '<div class="job"><div class="when">'+j.when.replace(/(\d{4})-(\d{2})/g,'$2/$1')+(j.now?'<span class="en">present</span><span class="pt">atual</span>':'')+'</div>'+
+   '<div class="what"><h3>'+j.co+'<small><span class="en">'+roles+'</span><span class="pt">'+rolesPt+'</span></small></h3>'+
+   '<ul class="en">'+li(j.en)+'</ul><ul class="pt">'+li(j.pt)+'</ul>'+(links?'<div class="links">'+links+'</div>':'')+'</div></div>';
+}).join('');
+document.getElementById('skillcards').innerHTML=skills.map(function(k){
+  return '<div class="card"><div class="art"><svg aria-hidden="true"><use href="#i-'+k.i+'"/></svg></div><div class="ribbon"><span class="en">'+k.n+'</span><span class="pt">'+k.pt+'</span></div><div class="body"><div class="tags">'+k.s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div></div>';
+}).join('');
+
+function setLang(l){
+  document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  document.getElementById('b-en').setAttribute('aria-pressed',l==='en');document.getElementById('b-pt').setAttribute('aria-pressed',l==='pt');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('b-en').onclick=function(){setLang('en')};
+document.getElementById('b-pt').onclick=function(){setLang('pt')};
+var saved='en';try{saved=localStorage.getItem('lang')||(/^pt/i.test(navigator.language)?'pt':'en')}catch(e){}
+setLang(saved);
+</script>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minigames Mesa Tátil</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312110c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23f2b632' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='32' text-anchor='middle' fill='%23f2b632'%3EGM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Share+Tech+Mono&family=Teko:wght@500;600&display=swap">
+<style>
+/* Layout: terminal-style header, then sections of cards (amber art panel on top, dark name ribbon below). */
+:root{
+  --bg:#12110c; --panel:#1b1a12; --panel-2:#23210f;
+  --amber:#f2b632; --amber-dim:#a37a1c; --line:#4a3d16;
+  --fg:#f3e6c4; --muted:#b9ab82; --ink:#1a1405;
+  --f-display:'Teko','Oswald','Arial Narrow',sans-serif;
+  --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);margin:0;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:repeating-linear-gradient(0deg,rgba(242,182,50,.035) 0 1px,transparent 1px 4px)}
+a{color:var(--amber)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.en,.pt{display:inline}
+html:not([data-l="pt"]) .pt{display:none}
+html[data-l="pt"] .en{display:none}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);font:14px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--amber)}
+.lang{display:inline-flex;border:1px solid var(--amber-dim)}
+.lang button{font:14px var(--f-mono);background:none;color:var(--muted);border:0;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+
+.hero{padding-block:56px 40px;max-width:760px}
+.prompt{font:14px var(--f-mono);color:var(--amber-dim);letter-spacing:.08em;text-transform:uppercase}
+h1{font:600 clamp(48px,9vw,88px)/.95 var(--f-display);margin:8px 0 12px;color:var(--amber);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.role{font:500 24px var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+.hero p{margin:0 0 12px;max-width:62ch;color:var(--muted)}
+.cta{display:inline-block;margin-top:8px;padding:8px 18px;border:2px solid var(--amber);color:var(--amber);font:500 20px var(--f-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.cta:hover{background:var(--amber);color:var(--ink)}
+
+section{padding-block:36px 8px;scroll-margin-top:72px}
+h2{font:600 34px/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--amber-dim),transparent)}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--amber);min-width:0;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--amber-dim)}
+.art{background:var(--amber);color:var(--ink);display:grid;place-items:center;padding:18px 0 14px;position:relative}
+.art svg{width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.small .art svg{width:44px;height:44px}
+.ribbon{background:var(--ink);color:var(--amber);font:600 22px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.03em;padding:8px 14px;border-block:2px solid var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:12px var(--f-mono);color:var(--amber);border:1px solid var(--line);padding:1px 7px}
+.meta{font:12px var(--f-mono);color:var(--muted)}
+
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:18px}
+.skillgrid .body{gap:8px}
+
+.job{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font:14px var(--f-mono);color:var(--amber-dim)}
+.job h3{font:600 28px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.job h3 small{font:500 18px var(--f-display);color:var(--amber);letter-spacing:.06em;margin-left:8px}
+.job ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.job li b{color:var(--fg);font-weight:600}
+.job ul li{margin:2px 0}
+.job .what{min-width:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font:13px var(--f-mono);border:1px solid var(--amber-dim);padding:2px 9px;text-decoration:none}
+.links a:hover{background:var(--amber);color:var(--ink)}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.list b{font-weight:500}
+.list span{color:var(--muted);font:14px var(--f-mono);text-align:right}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font:13px var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+
+.back{display:inline-block;margin-top:28px;font:14px var(--f-mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--amber)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0 0}
+.fact{border:1px solid var(--line);padding:12px 14px;min-width:0}
+.fact dt{font:12px var(--f-mono);color:var(--amber-dim);text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.fact dd{margin:0}
+.feat{margin:0;padding-left:18px;color:var(--muted)}
+.feat li{margin:4px 0}
+.feat b{color:var(--fg);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.shots figure{margin:0;border:2px solid var(--amber);background:var(--panel);min-width:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:2960/1848;background:var(--ink)}
+.shots figcaption{padding:8px 12px;font:13px var(--f-mono);color:var(--muted);border-top:2px solid var(--amber)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.videos figure{margin:0;border:2px solid var(--amber);background:var(--panel);min-width:0}
+.videos video{display:block;width:100%;height:auto;aspect-ratio:1480/924;background:var(--ink)}
+.videos figcaption{padding:8px 12px;font:13px var(--f-mono);color:var(--muted);border-top:2px solid var(--amber)}
+.hero{padding-block:28px 12px}
+.shots.store{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.shots.store img{aspect-ratio:auto;max-height:480px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span>&gt; gabriel.dias</span>
+    <nav><a href="index.html#experience"><span class="en">Back to experience</span><span class="pt">Voltar à experiência</span></a></nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="b-en" type="button" aria-pressed="true">EN</button>
+      <button id="b-pt" type="button" aria-pressed="false">PT</button>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="prompt"><span class="en">Freelance · Virtual SIPAT</span><span class="pt">Freelance · Virtual SIPAT</span></div>
+    <h1>Minigames Mesa Tátil</h1>
+    <p><span class="en">A family of ranking games for a tactile table. Up to 4 players drag items and sort them by consumption before the timer ends. Each theme is a branch of the same game.</span><span class="pt">Uma família de jogos de ranking para mesa tátil. Até 4 jogadores arrastam itens e os ordenam por consumo antes do tempo acabar. Cada tema é um branch do mesmo jogo.</span></p>
+    
+  </div>
+  <section>
+    <h2><span class="en">Overview</span><span class="pt">Resumo</span></h2>
+    <dl class="facts"><div class="fact"><dt><span class="en">Platforms</span><span class="pt">Plataformas</span></dt><dd>Windows (touch table)</dd></div><div class="fact"><dt><span class="en">Engine</span><span class="pt">Engine</span></dt><dd>Unity · C#</dd></div><div class="fact"><dt><span class="en">Players</span><span class="pt">Jogadores</span></dt><dd><span class="en">up to 4</span><span class="pt">até 4</span></dd></div></dl>
+  </section>
+  <section>
+    <h2>Features</h2>
+    <ul class="feat en"><li><b>Seven themes</b>: EletroRank (electricity), EcoRank (waste decomposition time), AquaRank (water), ProduceRank (water footprint of products), SodioRank (sodium), SugarRank (sugar) and Desafio da Segurança (workplace accidents).</li><li><b>Split screen for the table</b>: each player gets a half, rotated 180 degrees for the opposite side.</li><li><b>Player setup</b> with avatar selection, then a 3-2-1 countdown.</li><li><b>Ranking phase</b>: drag items into ranked slots against a timer; the correct order is revealed at the end of each level.</li><li><b>Final leaderboard</b> with score and time per player.</li><li>Shared architecture: Installers, Controllers, Views and ScriptableObject data, so a new theme is mostly data.</li></ul>
+    <ul class="feat pt"><li><b>Sete temas</b>: EletroRank (eletricidade), EcoRank (tempo de decomposição de resíduos), AquaRank (água), ProduceRank (pegada hídrica de produtos), SodioRank (sódio), SugarRank (açúcar) e Desafio da Segurança (acidentes de trabalho).</li><li><b>Tela dividida para a mesa</b>: cada jogador usa uma metade, girada 180 graus para o lado oposto.</li><li><b>Cadastro de jogadores</b> com escolha de avatar, seguido de contagem regressiva 3-2-1.</li><li><b>Fase de ranking</b>: arrastar itens para posições do ranking contra o tempo; a ordem correta é revelada no fim de cada nível.</li><li><b>Placar final</b> com pontos e tempo por jogador.</li><li>Arquitetura compartilhada: Installers, Controllers, Views e dados em ScriptableObject, então um tema novo é quase só dados.</li></ul>
+  </section>
+  <section>
+    <h2><span class="en">In action</span><span class="pt">Em ação</span></h2>
+    <div class="videos"><figure><video controls muted playsinline preload="metadata" src="freelance/minigames/eletrorank-4p.mp4"></video><figcaption><span class="en">EletroRank with 4 players, from setup to level 2</span><span class="pt">EletroRank com 4 jogadores, da configuração ao nível 2</span></figcaption></figure></div>
+  </section>
+  <section>
+    <h2><span class="en">Screens</span><span class="pt">Telas</span></h2>
+    
+    <div class="shots store"><figure><a href="freelance/minigames/eletrorank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-1-home.webp" alt="EletroRank: home" loading="lazy"></a><figcaption><span class="en">EletroRank: home</span><span class="pt">EletroRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/eletrorank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-2-game.webp" alt="EletroRank: ranking" loading="lazy"></a><figcaption><span class="en">EletroRank: ranking</span><span class="pt">EletroRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/eletrorank-3-avatars-4p.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-3-avatars-4p.webp" alt="EletroRank, 4 players: avatar selection" loading="lazy"></a><figcaption><span class="en">EletroRank, 4 players: avatar selection</span><span class="pt">EletroRank, 4 jogadores: escolha de avatar</span></figcaption></figure><figure><a href="freelance/minigames/eletrorank-4-level1-4p.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-4-level1-4p.webp" alt="EletroRank, 4 players: level 1 solved" loading="lazy"></a><figcaption><span class="en">EletroRank, 4 players: level 1 solved</span><span class="pt">EletroRank, 4 jogadores: nível 1 resolvido</span></figcaption></figure><figure><a href="freelance/minigames/eletrorank-5-level2-4p.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-5-level2-4p.webp" alt="EletroRank, 4 players: level 2" loading="lazy"></a><figcaption><span class="en">EletroRank, 4 players: level 2</span><span class="pt">EletroRank, 4 jogadores: nível 2</span></figcaption></figure><figure><a href="freelance/minigames/eletrorank-6-leaderboard-4p.webp" target="_blank" rel="noopener"><img src="freelance/minigames/eletrorank-6-leaderboard-4p.webp" alt="EletroRank, 4 players: final leaderboard" loading="lazy"></a><figcaption><span class="en">EletroRank, 4 players: final leaderboard</span><span class="pt">EletroRank, 4 jogadores: placar final</span></figcaption></figure><figure><a href="freelance/minigames/ecorank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/ecorank-1-home.webp" alt="EcoRank: home" loading="lazy"></a><figcaption><span class="en">EcoRank: home</span><span class="pt">EcoRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/ecorank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/ecorank-2-game.webp" alt="EcoRank: ranking" loading="lazy"></a><figcaption><span class="en">EcoRank: ranking</span><span class="pt">EcoRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/aquarank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/aquarank-1-home.webp" alt="AquaRank: home" loading="lazy"></a><figcaption><span class="en">AquaRank: home</span><span class="pt">AquaRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/aquarank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/aquarank-2-game.webp" alt="AquaRank: ranking" loading="lazy"></a><figcaption><span class="en">AquaRank: ranking</span><span class="pt">AquaRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/aquarank-3-result.webp" target="_blank" rel="noopener"><img src="freelance/minigames/aquarank-3-result.webp" alt="AquaRank: result" loading="lazy"></a><figcaption><span class="en">AquaRank: result</span><span class="pt">AquaRank: resultado</span></figcaption></figure><figure><a href="freelance/minigames/producerank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/producerank-1-home.webp" alt="ProduceRank: home" loading="lazy"></a><figcaption><span class="en">ProduceRank: home</span><span class="pt">ProduceRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/producerank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/producerank-2-game.webp" alt="ProduceRank: ranking" loading="lazy"></a><figcaption><span class="en">ProduceRank: ranking</span><span class="pt">ProduceRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/sodiorank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/sodiorank-1-home.webp" alt="SodioRank: home" loading="lazy"></a><figcaption><span class="en">SodioRank: home</span><span class="pt">SodioRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/sodiorank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/sodiorank-2-game.webp" alt="SodioRank: ranking" loading="lazy"></a><figcaption><span class="en">SodioRank: ranking</span><span class="pt">SodioRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/sugarrank-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/sugarrank-1-home.webp" alt="SugarRank: home" loading="lazy"></a><figcaption><span class="en">SugarRank: home</span><span class="pt">SugarRank: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/sugarrank-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/sugarrank-2-game.webp" alt="SugarRank: ranking" loading="lazy"></a><figcaption><span class="en">SugarRank: ranking</span><span class="pt">SugarRank: ranking</span></figcaption></figure><figure><a href="freelance/minigames/desafioseguranca-1-home.webp" target="_blank" rel="noopener"><img src="freelance/minigames/desafioseguranca-1-home.webp" alt="Desafio da Segurança: home" loading="lazy"></a><figcaption><span class="en">Desafio da Segurança: home</span><span class="pt">Desafio da Segurança: tela inicial</span></figcaption></figure><figure><a href="freelance/minigames/desafioseguranca-2-game.webp" target="_blank" rel="noopener"><img src="freelance/minigames/desafioseguranca-2-game.webp" alt="Desafio da Segurança: ranking" loading="lazy"></a><figcaption><span class="en">Desafio da Segurança: ranking</span><span class="pt">Desafio da Segurança: ranking</span></figcaption></figure></div>
+  </section>
+  <a class="back" href="index.html#experience"><span class="en">&larr; Back to experience</span><span class="pt">&larr; Voltar à experiência</span></a>
+  <footer>&gt; <span class="en">Based in Londrina, Paraná, Brazil.</span><span class="pt">Baseado em Londrina, Paraná, Brasil.</span></footer>
+</div>
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  document.getElementById('b-en').setAttribute('aria-pressed',l==='en');document.getElementById('b-pt').setAttribute('aria-pressed',l==='pt');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('b-en').onclick=function(){setLang('en')};
+document.getElementById('b-pt').onclick=function(){setLang('pt')};
+var saved='en';try{saved=localStorage.getItem('lang')||(/^pt/i.test(navigator.language)?'pt':'en')}catch(e){}
+setLang(saved);
+try{history.scrollRestoration='manual'}catch(e){}
+window.scrollTo(0,0);
+</script>
+</body>
+</html>
